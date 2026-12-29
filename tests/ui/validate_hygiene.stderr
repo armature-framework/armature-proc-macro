@@ -1,6 +1,9 @@
 error[E0425]: cannot find value `__armature_value` in this scope
  --> tests/ui/validate_hygiene.rs:9:28
   |
+7 | #[derive(Validate)]
+  |          -------- in this derive macro
+8 | struct ReadsValue {
 9 |     #[validate(range(max = __armature_value))]
   |                            ^^^^^^^^^^^^^^^^ not found in this scope
   |
@@ -14,6 +17,9 @@ help: an identifier with the same name is defined here, but is not accessible du
 error[E0425]: cannot find value `__armature_errors` in this scope
   --> tests/ui/validate_hygiene.rs:15:25
    |
+13 | #[derive(Validate)]
+   |          -------- in this derive macro
+14 | struct ClearsErrors {
 15 |     #[validate(custom = "|_: &String| -> Result<(), armature_validation::ValidationError> { __armature_errors.clear(); Ok(()) }")]
    |                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ not found in this scope
    |
